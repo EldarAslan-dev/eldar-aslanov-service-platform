@@ -1,0 +1,26 @@
+# Eldar Aslanov — FORM V2 / final kit
+
+Təsdiqlənmiş FORM V2 simvolu qorunub. Loqo iki moduldan ibarətdir; şəxsi ad dəyişsə də simvol müstəqil işləyə bilər.
+
+- `FORM-Brand-Guidelines.pdf`: bir səhifəlik brend qaydaları.
+- `svg/`, `png/`: əsas vektor və şəffaf rastr variantları.
+- `social/`: avatarlar və tətbiq ikon masteri.
+- `web/`: statik veb faylları; əvvəlki inteqrasiya qeydləri.
+- `website/`: daha yeni, təhlükəsiz avtomatik inteqrasiya paketi. Əsas təlimat `website/README.md`-dir.
+- `print-proof/`: RGB vektor PDF, istehsal üçün təsdiqlənmiş CMYK deyil.
+- `tests/` və `TESTS-AND-USAGE.md`: əvvəlki vizual və texniki yoxlamalar.
+
+## Yeni inteqrasiya yoxlamaları
+
+Son göndərilmiş Project-Brief-Update, Order-Backend-Fix və i18n.ts faylları ilkin v2 arxivinə tətbiq olundu, sonra FORM skripti işlədildi. Dry-run, tətbiq, təkrar tətbiq və TypeScript build + 30/30 mövcud test keçdi. Lokal Chromium naviqasiyası ERR_BLOCKED_BY_ADMINISTRATOR ilə bloklandı; buna görə responsive və real brauzer inteqrasiyası təsdiqlənməyib. Canlı sayt dəyişdirilməyib. 360px və aşağıda mövcud loqo gizlətmə qaydası qorunub.
+
+## Özgünlük yoxlaması (hələ aparılmayıb)
+
+1. Rəngli və monoxrom simvolu Google Lens və TinEye ilə tərs şəkil axtarışında yoxla.
+2. WIPO Global Brand Database, TMview və Azərbaycan İntellektual Mülkiyyət Agentliyinin Açıq Reyestrində ad və fiqur oxşarlığını axtar. Qeydiyyat planı dəyişərsə patent vəkilindən rəy al.
+3. Yerli və beynəlxalq proqram təminatı şirkətlərinin loqoları ilə yanaşı müqayisə et. FORM-un A hərfini xatırladan silueti orta ilkin oxşarlıq riski yaradır; hüquqi nəticə deyil.
+4. 3–5 nəfərə simvolu 5 saniyə göstər, gizlət, yaddaşdan təsvir etmələrini istə. Fiziki çap, rəngli fon, foto, güzgü və çevirmə sınaqları da yekun təsdiq tələb edir.
+
+## Çapçı üçün
+
+Əsas SVG konturlarını və RGB vektor proof PDF-ni təqdim et. Rəngi çap materialına uyğun ICC profili ilə CMYK-ya çevir; Pantone yalnız fiziki nümunə ilə seçilməlidir. Simvol 10 mm, yazılı loqo 30 mm enindən başlayan testlər apar. Minimum xətt və boşluq həddi material və istehsal üsulundan asılıdır. Loqonun özünə bleed tətbiq etmə; bütöv çap maketi üçün istehsalçının bleed və təhlükəsiz zona tələblərini izlə. Şrift faylı paketə daxil deyil.

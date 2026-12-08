@@ -1,0 +1,46 @@
+# FORM — sayt inteqrasiyası
+
+Node.js 20+ tələb olunur. Bu paket hazır backend-i əvəz etmir. Skript yalnız header loqo elementini, loqo CSS blokunu, favicon linklərini və yeddi statik faylı dəyişir. Digər lokal dəyişikliklər saxlanılır. Tanınmayan header markup olduqda dayanır.
+
+1. Bu `website` qovluğunu ZIP-dən çıxarıb layihənin kökünə `form-logo` adı ilə köçür (package.json ilə eyni səviyyədə).
+2. VS Code terminalında layihənin kökündən əvvəl yoxla:
+
+```powershell
+node form-logo/apply-logo.mjs --dry-run
+```
+
+3. Sonra tətbiq et:
+
+```powershell
+node form-logo/apply-logo.mjs
+npm test
+npm run build
+```
+
+Skript dəyişən faylların əvvəlki versiyalarını sistemin temp qovluğuna saxlayır və yolu terminalda göstərir. Git istifadə edirsənsə, tətbiqdən əvvəl commit etmək daha yaxşıdır. Təkrar icra dəyişiklik yaratmamalıdır.
+
+4. Lokal görünüşü yoxla: `npm run dev`. 320/360/390/768/1440 px, hər iki tema, AZ/EN/TR. Mövcud dar ekran naviqasiyasında 360px və aşağıda simvol gizlənir; ad görünür. Sifariş forması və Turnstile-ı canlı test et.
+5. Canlıya göndər:
+
+```powershell
+npx wrangler pages deploy dist --project-name eldaraslanov --branch main
+```
+
+6. `https://eldaraslanov.pages.dev/` aç, Ctrl+F5 et. Favicon keş səbəbilə gec yenilənə bilər. Test sifarişi göndər, Google Sheets və emaili yoxla. Cloudflare və Apps Script açarlarını dəyişmə.
+
+## Manual inteqrasiya
+
+`assets/` içindəkiləri `public/` qovluğuna köçür. `src/main.ts` daxilində yalnız `<span class="brand-icon">EA</span>` ifadəsini aşağıdakı ilə əvəz et:
+
+```html
+<span class="brand-icon form-brand-icon" aria-hidden="true"><img class="form-logo-light" src="/logo-light.svg" alt="" width="40" height="40"><img class="form-logo-dark" src="/logo-dark.svg" alt="" width="40" height="40"></span>
+```
+
+`apply-logo.mjs` daxilindəki `css` blokunu `public/styles.css` sonuna əlavə et. `public/index.html`-də SVG favicon linkini saxla, ICO və Apple touch icon linklərini bir dəfə əlavə et:
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+```
+
+PWA manifest qəsdən əlavə edilməyib. 192/512 ikonlar gələcək istifadə üçündür. `form-logo` qovluğunu sonradan layihədən çıxara bilərsən; yayımlanan fayllar public/ içində qalır.

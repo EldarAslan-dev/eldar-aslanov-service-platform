@@ -1,0 +1,35 @@
+# FORM / 02 — mərhələ 4: variantlar və yoxlama
+
+- Forma: təsdiqlənmiş iki modulun orijinal SVG konturları qorunub. Favicon üçün 16 vahidlik ayrıca sadələşdirilmiş kontur hazırlanıb.
+- Yazı: əvvəlki Inter Display SemiBold konturları, əlavə rol mətni Inter Display Medium konturları. SIL OFL 1.1. Şrift faylı paylanmır. Wordmark xüsusi hərf dizaynı deyil; əvvəlki konturlar qorunub.
+- Əsas rənglər: #18181B, #1D4ED8, #FAFAF9. İkinci mətn #52525B, tünd fonda alternativ vurğu #93B4FF.
+- Təhlükəsiz zona: əsas simvolun görünən hündürlüyü 57 vahiddir. Kompozisiyanın ətrafında xaricdən ən az 28.5 vahid (hündürlüyün yarısı) boşluq saxla; faylın öz viewBox-u bu boşluğu tam təmin etməyə bilər. Avatar xüsusi kəsik üçün ayrıca hazırlanıb.
+- Minimum təklif: yalnız simvol 24px (favicon 16px ayrıca variant), üfüqi tam loqo 160px en, rollu variant 240px en. Fiziki çapda simvol 10mm, yazılı loqo 30mm başlanğıc həddidir; istehsalçı ilə yoxlanmalıdır.
+- SVG-ləri uzatma, fırlatma, rəngləri dəyişmə və effekt əlavə etmə.
+
+## Testlər
+
+| Test | Nəticə |
+|---|---|
+| SVG XML, viewBox, kontur və effektlərin olmaması | Keçdi — avtomatik |
+| PNG şəffaflığı və 300/1000/3000 px | Keçdi — avtomatik |
+| ICO 16/32/48px | Keçdi — avtomatik |
+| Qara-ağ, tərs, boz ton | Keçdi — vizual render |
+| 16–64px | Render edilib; 16px-də orijinal simvolun aralığı zəifləyir, ayrıca favicon hazırlanıb |
+| Dairəvi/kvadrat avatar | Render edilib; kəsik nümunələri tests/ qovluğunda |
+| Bulanıq/gözü qıs testi | Yoxlanmadı |
+| 5 saniyə insan testi | Yoxlanmadı — 3–5 nəfərə göstər, gizlət və xatırladıqlarını soruş |
+| Saytın canlı brauzeri, foto, lövhə, vizit kart və fiziki çap | Yoxlanmadı |
+| Rəqiblərlə müqayisə, çevirmə və hüquqi oxşarlıq | Tam yoxlanmadı |
+
+PDF faylları RGB vektor proof-dur, CMYK/Pantone və çap istehsalı təsdiqlənməyib. App icon master 1024px yalnız dizayn resursudur, mağaza tələbləri bu mərhələdə yoxlanmayıb. A hərfini xatırladan ümumi siluetə görə oxşarlıq riski ilkin olaraq orta qiymətləndirilir; hüquqi yoxlama deyil.
+
+## Kontrast (WCAG nisbi parlaqlıq hesabı)
+
+- `#18181B` / `#FAFAF9`: 16.96:1
+- `#1D4ED8` / `#FAFAF9`: 6.42:1
+- `#52525B` / `#FAFAF9`: 7.40:1
+- `#93B4FF` / `#18181B`: 8.62:1
+- `#FAFAF9` / `#18181B`: 16.96:1
+
+Bütün hesablanmış cütlər 4.5:1 həddini keçir. Bu, bütün sayt üçün WCAG uyğunluq sertifikatı deyil. Loqotipin özünə WCAG mətn kontrastı istisnası tətbiq olunur.

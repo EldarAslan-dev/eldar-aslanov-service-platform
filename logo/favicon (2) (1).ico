@@ -1,0 +1,54 @@
+import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, copyFileSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+const here = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const root = resolve(args.find(x => x !== '--dry-run') ?? process.cwd());
+const dry = args.includes('--dry-run');
+const marker = '<span class="brand-icon">EA</span>';
+const replacement = '<span class="brand-icon form-brand-icon" aria-hidden="true"><img class="form-logo-light" src="/logo-light.svg" alt="" width="40" height="40"><img class="form-logo-dark" src="/logo-dark.svg" alt="" width="40" height="40"></span>';
+const css = `/* FORM logo integration v1 */
+.form-brand-icon { border: 0; border-radius: 0; flex: 0 0 auto; }
+.form-brand-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.form-brand-icon .form-logo-dark { display: none; }
+html[data-theme="dark"] .form-brand-icon .form-logo-light { display: none; }
+html[data-theme="dark"] .form-brand-icon .form-logo-dark { display: block; }
+/* Preserve the existing compact navigation at <=360px. */
+@media (max-width: 360px) { .brand-icon.form-brand-icon { display: none; } }
+/* END FORM logo integration v1 */`;
+const textFiles = ['src/main.ts', 'public/styles.css', 'public/index.html'];
+const assets = ['logo-light.svg','logo-dark.svg','favicon.svg','favicon.ico','apple-touch-icon.png','icon-192.png','icon-512.png'];
+try {
+  if (!existsSync(join(root,'package.json'))) throw Error('Layihənin əsas qovluğu seçilməyib (package.json yoxdur).');
+  const [main, style, html] = textFiles.map(f => readFileSync(join(root,f),'utf8'));
+  const count = main.split(marker).length - 1;
+  if (count !== 1 && !(count === 0 && main.includes(replacement))) throw Error('Header loqo markeri tanınmadı. Fayllar dəyişdirilmədi. Manual inteqrasiya təlimatına bax.');
+  const cssPresent = style.includes('/* FORM logo integration v1 */');
+  if (cssPresent && !style.includes(css)) throw Error('Mövcud loqo CSS-i fərqlidir. Manual yoxlama lazımdır.');
+  if (!/<\/head\s*>/i.test(html)) throw Error('index.html: head bağlanış teqi tapılmadı.');
+  const links = [];
+  if (!/href=["']\/favicon\.svg["']/i.test(html)) links.push('<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
+  if (!/href=["']\/favicon\.ico["']/i.test(html)) links.push('<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">');
+  if (!/href=["']\/apple-touch-icon\.png["']/i.test(html)) links.push('<link rel="apple-touch-icon" href="/apple-touch-icon.png">');
+  const updated = [count === 1 ? main.replace(marker,replacement) : main, cssPresent ? style : style.trimEnd()+'\n\n'+css+'\n', links.length ? html.replace(/<\/head\s*>/i,m=>links.join('\n')+'\n'+m) : html];
+  const changes = new Map(textFiles.map((f,i)=>[f,Buffer.from(updated[i])]));
+  for (const name of assets) changes.set('public/'+name,readFileSync(join(here,'assets',name)));
+  for (const [f,bytes] of changes) if(existsSync(join(root,f)) && readFileSync(join(root,f)).equals(bytes)) changes.delete(f);
+  if (!changes.size) { console.log('FORM loqosu artıq quraşdırılıb. Dəyişiklik yoxdur.'); process.exit(0); }
+  console.log('Dəyişəcək fayllar:\n'+[...changes.keys()].join('\n'));
+  if (dry) { console.log('Dry-run: heç bir fayl dəyişdirilmədi.'); process.exit(0); }
+  const backup = mkdtempSync(join(tmpdir(),'form-logo-backup-'));
+  const applied = [];
+  const existed = new Set();
+  for (const f of changes.keys()) if(existsSync(join(root,f))) { existed.add(f); const dst=join(backup,f); mkdirSync(dirname(dst),{recursive:true}); copyFileSync(join(root,f),dst); }
+  try {
+    for(const [f,bytes] of changes) { applied.push(f); writeFileSync(join(root,f),bytes); }
+  } catch (err) {
+    const { unlinkSync } = await import('node:fs');
+    for (const f of applied.reverse()) { if(existed.has(f)) copyFileSync(join(backup,f),join(root,f)); else if(existsSync(join(root,f))) unlinkSync(join(root,f)); }
+    throw err;
+  }
+  console.log('FORM logo integration OK. Ehtiyat nüsxə: '+backup);
+  console.log('Növbəti addım: npm test && npm run build');
+} catch(err) { console.error(err.message); process.exitCode=1; }

@@ -1,0 +1,31 @@
+# Veb sayta inteqrasiya
+
+1. `web/logo-light.svg`, `web/logo-dark.svg`, `web/favicon.svg`, `web/favicon.ico`, `web/apple-touch-icon.png`, `web/icon-192.png`, `web/icon-512.png` fayllarını layihənin `public/` qovluğuna köçür. Mövcud favicon-u əvəz et.
+2. `src/main.ts` daxilində yalnız bu ifadəni tap: `<span class="brand-icon">EA</span>` və aşağıdakı ilə əvəz et (HTML template literal daxilində):
+
+```html
+<span class="brand-icon form-brand-icon" aria-hidden="true"><img class="form-logo-light" src="/logo-light.svg" alt="" width="40" height="40"><img class="form-logo-dark" src="/logo-dark.svg" alt="" width="40" height="40"></span>
+```
+
+3. `public/styles.css` faylının sonuna əlavə et:
+
+```css
+.form-brand-icon { border: 0; border-radius: 0; flex: 0 0 auto; }
+.form-brand-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.form-brand-icon .form-logo-dark { display: none; }
+html[data-theme="dark"] .form-brand-icon .form-logo-light { display: none; }
+html[data-theme="dark"] .form-brand-icon .form-logo-dark { display: block; }
+@media (max-width: 360px) { .brand-icon.form-brand-icon { display: grid; width: 28px; height: 28px; } }
+```
+
+Əgər 360px-də naviqasiya daşırsa, son media query-ni sil (əvvəlki dizaynda bu ölçüdə simvol gizlənirdi).
+4. `public/index.html` daxilində mövcud favicon `<link>` sətrini saxla. Əlavə edə bilərsən:
+
+```html
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+```
+
+SVG favicon linki mövcud qalmalıdır. PWA manifest əlavə edilməyib.
+5. `npm test`, `npm run build`, `npx wrangler pages deploy dist --project-name eldaraslanov --branch main`.
+6. Hər iki temada, 320–390px və desktopda görünüşü yoxla; sifariş formasını da bir dəfə sına. Canlı sayt dəyişdirilməyib. Bu snippet Project-Brief-Update arxivindəki `.brand-icon` və `data-theme` strukturuna əsaslanır. Daha yeni lokal dəyişikliklərin varsa, uyğunlaşdır.

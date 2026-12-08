@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateOrder} from '../dist/shared/order.js';import {services,termsVersion} from '../dist/shared/catalog.js';
+const valid={id:'f51a4185-1889-4c8b-9ccf-9c9516da7742',service:'landing',name:'Test User',channel:'email',contact:'test@example.com',description:'A test project description.',budget:'unknown',deadline:'flexible',source:false,accepted:true,termsVersion,lang:'az',utm:'instagram'};
+test('all 26 service IDs are unique',()=>{assert.equal(services.length,26);assert.equal(new Set(services.map(s=>s.id)).size,26)});
+test('valid order is accepted',()=>assert.deepEqual(validateOrder(valid),valid));
+for(const [key,value] of [['id','wrong'],['service','missing'],['name',' '],['contact','bad'],['description','short'],['accepted',false],['termsVersion','old'],['budget','free'],['deadline','now'],['utm','x'.repeat(201)],['source','true'],['lang','fr']])test('reject invalid '+key,()=>assert.equal(validateOrder({...valid,[key]:value}),null));
+test('phone and Telegram formats',()=>{assert.ok(validateOrder({...valid,channel:'whatsapp',contact:'+994 50 123 45 67'}));assert.ok(validateOrder({...valid,channel:'telegram',contact:'@sample_user'}));assert.equal(validateOrder({...valid,channel:'telegram',contact:'abc'}),null)});
+test('strips unknown fields',()=>assert.equal(validateOrder({...valid,secret:'x'}).secret,undefined));
