@@ -1,99 +1,324 @@
-# Eldar Aslanov — Project Request v2.0
+<div align="center">
 
-Instagram bio üçün 26 xidmətlik kataloq, fərdi layihə müraciəti, AZ/EN/TR, dark/light theme, mərhələli sifariş forması, şərtlər və portfolio. Domen və VPS alınması tələb olunmur.
+<img src="docs/readme/brand-motion.gif" alt="Eldar Aslanov — Project Request Platform, animated brand banner" width="100%" />
 
-[UI/UX və test hesabatı](docs/UI-UX-REPORT.md) · [26 xidmət üzrə qiymət araşdırması](docs/PRICING-RESEARCH.md)
+# Eldar Aslanov — Project Request Platform
 
-## 1. Lokal işə salmaq (Windows / VS Code)
+**Personal Portfolio · Service Catalog · Client Request Management**
 
-Node.js 20+ quraşdır. Qovluğu VS Code-da aç və terminalda:
+Müştərilərin xidmətləri araşdıra, qiymətlərlə tanış ola və fərdi layihə müraciəti göndərə bildiyi üçdilli, responsive və serverless platforma.
 
-```powershell
+[![Live Website](https://img.shields.io/badge/Live_Website-1D4ED8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://eldaraslanov.pages.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/pages/)
+[![Google Sheets](https://img.shields.io/badge/Google_Sheets-188038?style=for-the-badge&logo=googlesheets&logoColor=white)](https://developers.google.com/apps-script/)
+
+`26 xidmət` · `AZ / EN / TR` · `Light / Dark` · `40 / 60 ödəniş modeli`
+
+[Canlı sayt](https://eldaraslanov.pages.dev/) · [Arxitektura](#-sistem-arxitekturası) · [Lokal quraşdırma](#-lokal-quraşdırma) · [Deployment](#-production-deployment)
+
+</div>
+
+---
+
+## ◇ Layihə haqqında
+
+**Problem:** Sosial şəbəkələrdən gələn potensial müştərilərlə eyni xidmət, qiymət, müddət və əməkdaşlıq şərtləri barədə təkrar yazışmalar aparmaq lazım olur.
+
+**Həll:** Xidmət kataloqunu, portfolio təqdimatını, dinamik layihə brifini və müraciət qəbulunu bir veb platformada birləşdirmək. Müraciət əvvəlcə saxlanılır, sonra konfiqurasiya edilmiş bildiriş kanallarına ötürülür.
+
+Platforma əlavə domen və VPS almadan Cloudflare və Google xidmətlərinin pulsuz kvotaları daxilində işləmək üçün nəzərdə tutulub. Bu, tam ödəniş sistemi və ya böyük həcmli CRM deyil; ilkin layihə müraciətlərini idarə edən sistemdir.
+
+## ◇ Saytın görünüşü
+
+<!-- README-SCREENSHOTS:START -->
+<div align="center">
+<h4>Desktop — Light Mode</h4>
+<img src="docs/readme/desktop-light.png" alt="Desktop — Light Mode" width="100%" />
+<h4>Desktop — Dark Mode</h4>
+<img src="docs/readme/desktop-dark.png" alt="Desktop — Dark Mode" width="100%" />
+<h4>Xidmət kataloqu</h4>
+<img src="docs/readme/services.png" alt="Xidmət kataloqu" width="100%" />
+<h4>Portfolio</h4>
+<img src="docs/readme/portfolio.png" alt="Portfolio" width="100%" />
+<h4>Sifariş forması</h4>
+<img src="docs/readme/request.png" alt="Sifariş forması" width="100%" />
+<h4>Mobil — 390px</h4>
+<img src="docs/readme/mobile.png" alt="Mobil — 390px" width="340" />
+<p><sub>Actual browser screenshots; captured without submitting an order.</sub></p>
+</div>
+<!-- README-SCREENSHOTS:END -->
+
+> Yeni desktop, mobil və dark mode görüntülərini yeniləmək üçün [capture təlimatına](docs/readme/CAPTURE.md) bax. Skript mövcud saytı çəkir; saxta UI yaratmır.
+
+## ◇ Əsas funksiyalar
+
+| Modul | Funksionallıq |
+|---|---|
+| Service catalog | 26 xidmət, kateqoriya filtrləri, başlanğıc AZN qiymətləri, baza iş həcmi və müddət |
+| Portfolio | Real layihələr, problem/həll, texnologiyalar və layihə linkləri |
+| Dynamic Project Brief | Xidmətə uyğun funksiyalar, dizayn, auditoriya, dillər, materiallar, hostinq və texniki dəstək tələbləri |
+| Client request | Məlumatlar → şərtlər → yekun baxış və göndəriş |
+| Localization | Azərbaycan, English, Türkçe |
+| Appearance | Light/Dark tema, mobil naviqasiya və responsive UI |
+| Notifications | HTML email, istəyə bağlı Telegram və müştəriyə təsdiq məktubu (konfiqurasiyaya bağlı) |
+| Order management | Google Sheets arxivi, statuslar, retry və UUID əsaslı təkrar sifariş qoruması |
+| Traffic attribution | `utm_source` ilə müraciət mənbəyinin qeyd edilməsi |
+
+## ◇ Müştəri təcrübəsi
+
+<img src="docs/readme/journey-motion.gif" width="100%" alt="Animated customer journey: explore services, describe project, agree terms, review and submit, receive confirmation" />
+
+1. Müştəri xidmət seçir və ya xüsusi layihə tələbini qeyd edir.
+2. Dinamik brif vasitəsilə əsas funksional tələblərini və büdcəsini təqdim edir.
+3. Əməkdaşlıq şərtlərini oxuyur və təsdiqləyir.
+4. Müraciətin xülasəsini yoxlayır, təhlükəsizlik yoxlamasını tamamlayır və göndərir.
+5. Saxlanmış müraciət üçün identifikator alır. Developer bildiriş vasitəsilə əlaqə saxlayır.
+
+İlkin müraciət ödənişsizdir. **40% ilkin, 60% yekun ödəniş** yalnız layihə üzrə ayrıca razılaşmadan sonra tətbiq olunur. Sayt avtomatik ödəniş tutmur.
+
+## ◇ Sistem arxitekturası
+
+<img src="docs/readme/architecture-motion.gif" width="100%" alt="Animated architecture: browser to Cloudflare Pages Functions, Turnstile verification, Apps Script, Google Sheets and notification worker" />
+
+Diaqram faktiki texniki komponentlərə əsaslanan konseptual məlumat axınıdır. Bildiriş prosesi sifarişin HTTP cavabından ayrıdır.
+
+```mermaid
+flowchart LR
+    U[Client browser] --> UI[Cloudflare Pages / TypeScript UI]
+    UI -->|GET /api/config| API[Pages Functions]
+    UI -->|POST /api/order| API
+    API -->|Verify token| T[Cloudflare Turnstile]
+    T -->|Verification result| API
+    API -->|Validated order + secret| G[Google Apps Script]
+    G -->|Validate / lock / deduplicate| S[(Google Sheets)]
+    G -->|Stored order ID| API
+    API -->|Confirmation| UI
+    W[Recurring notification trigger] -->|Read pending orders| S
+    W --> E[Owner email]
+    W -. Optional .-> TG[Telegram]
+    W -. Opt-in / configured .-> C[Customer receipt]
+    W -->|Update status / attempts| S
+```
+
+### Texnologiyalar və məsuliyyətlər
+
+| Layer | Stack | Məsuliyyət |
+|---|---|---|
+| Presentation | TypeScript, HTML, CSS | UI, tema, dillər, kataloq, mərhələli form |
+| Shared domain | TypeScript | Xidmət kataloqu, brif və sifariş validation qaydaları |
+| Edge API | Cloudflare Pages Functions | Sorğu yoxlaması, Turnstile, upstream inteqrasiya |
+| Storage gateway | Google Apps Script | Shared secret, UUID, script lock, Sheets-ə yazma |
+| Persistence | Google Sheets | Sifariş və notification statuslarının saxlanması |
+| Notifications | MailApp, Telegram Bot API | Asinxron bildirişlər və təkrar cəhdlər |
+| Build / tooling | Node.js, TypeScript, Wrangler | Kompilyasiya, test və deployment |
+
+## ◇ Sifarişin texniki axını
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant A as Cloudflare API
+    participant T as Turnstile
+    participant G as Apps Script
+    participant S as Google Sheets
+    participant N as Notification worker
+    U->>A: POST /api/order (order + token)
+    A->>A: Host / origin / body / schema validation
+    A->>T: Siteverify
+    T-->>A: Token verification
+    alt Valid request
+        A->>G: POST (validated order + shared secret)
+        G->>G: Secret validation + script lock
+        G->>S: Find UUID or append new order
+        S-->>G: Persisted record
+        G-->>A: JSON result + order ID
+        A-->>U: Request accepted
+        Note over S,N: Separate scheduled execution
+        N->>S: Read pending notifications
+        N->>N: Send configured notifications
+        N->>S: Update status and attempts
+    else Invalid request or upstream failure
+        A-->>U: Error response
+        Note over U,A: Retry with same order UUID where applicable
+    end
+```
+
+Google ContentService cavab yönləndirməsi backend tərəfindən idarə olunur. Məxfi açarlar brauzerə qaytarılmır. `GET /api/config` yalnız müştəri üçün lazım olan iş rejimini və public site key-i təqdim edir.
+
+## ◇ Mənbə kodunun strukturu
+
+```text
+.
+├── src/
+│   ├── main.ts           # UI, navigation, form və Turnstile lifecycle
+│   ├── i18n.ts           # AZ / EN / TR lokalizasiya
+│   ├── profile.ts        # Şəxsi brend və əlaqə məlumatları
+│   ├── projects.ts       # Portfolio
+│   ├── offers.ts         # Baza xidmət həcmi və müddəti
+│   └── icons.ts          # SVG ikonlar
+├── shared/
+│   ├── catalog.ts        # Xidmətlər, qiymətlər və şərtlər
+│   ├── brief.ts          # Dinamik layihə brifi
+│   └── order.ts          # Sifariş sxemi və validation
+├── public/               # HTML, CSS, loqo və statik resurslar
+├── functions/
+│   ├── api/
+│   │   ├── config.ts     # Public runtime configuration
+│   │   └── order.ts      # Sifariş endpoint-i
+│   └── lib.ts           # Server utilities
+├── google-apps-script/
+│   └── Code.gs          # Sheets storage + notification worker
+├── scripts/              # Build, preview və README capture
+├── tests/                # Validation və regression testləri
+├── docs/                 # Texniki hesabatlar və vizual resurslar
+├── package.json
+└── README.md
+```
+
+Bu ağac mövcud sənədlər və məlum layihə strukturu əsasında əsas faylları göstərir; son lokal dəyişikliklərə görə əlavə fayllar ola bilər.
+
+## ◇ Təhlükəsizlik və etibarlılıq
+
+| Mexanizm | Məqsəd |
+|---|---|
+| Server-side Turnstile | Bot və spam müdafiəsi; token, hostname və action yoxlaması |
+| Request validation | Same-origin, content type, body limit və strict schema validation |
+| Secret isolation | Cloudflare secrets və Apps Script Script Properties |
+| UUID idempotency | Eyni müraciətin şəbəkə retry zamanı yenidən yazılmasını azaltmaq |
+| Script lock | Paralel sifarişlərin yazılması və bildiriş işində konfliktlərin idarəsi |
+| Formula injection protection | Sheets-ə yazılan istifadəçi məlumatlarının təhlükəsizləşdirilməsi |
+| Notification retry | Pending/Sent/Failed statusları və cəhd sayının qeyd edilməsi |
+
+Bildirişlər exactly-once zəmanəti vermir: provayderə göndərişdən sonra status yazılmadan xəta baş verərsə, təkrar bildiriş mümkündür. Google Sheets əsaslı saxlama kiçik həcm üçün nəzərdə tutulub; böyük trafikdə database, queue və əlavə rate limiting qiymətləndirilməlidir.
+
+Müştəri məlumatları və real məxfi açarlar GitHub-a daxil edilməməlidir. Sheets paylaşımı **Restricted** qalmalıdır.
+
+## ◇ Lokal quraşdırma
+
+**Tələblər:** Node.js 20+, npm və Git.
+
+```bash
 npm install
 npm run dev
 ```
 
-`http://localhost:4173` ünvanını aç. Bu lokal demo rejimidir: form işləyir, lakin heç bir real bildiriş göndərilmir. `npm test` — validation testləri; `npm run build` — frontend və Pages Functions TypeScript yoxlaması. Node və TypeScript istisna olmaqla frontend dependency tələb etmir. Hazır `dist/` faylları da arxivdə var; TypeScript quraşdırılmadan demo üçün `node scripts/preview.mjs` istifadə etmək olar.
+Aç: http://localhost:4173
 
-## 2. Öz məlumatlarını və qiymətləri dəyiş
+Lokal demo real Apps Script-ə sifariş göndərmir və email/Telegram bildirişi yaratmır.
 
-- `shared/catalog.ts`: 26 xidmət, başlanğıc AZN qiymətləri, təklif olunan 40/60 ödəniş bölgüsü, 2 düzəliş və 14 günlük zəmanət. Bunları yayımdan əvvəl təsdiqlə. Şərtlər dəyişərsə `termsVersion` dəyərini və Apps Script-də eyni versiyanı yenilə. Ödəniş nisbətini dəyişsən `payment()` (`src/main.ts`) və şərt mətnini də yenilə.
-- `src/i18n.ts`: AZ, EN, TR mətnləri.
-- `src/profile.ts` şəxsi brend, texnologiyalar və sosial keçidləri, `src/projects.ts` layihələri və opsional ekran görüntülərini, `src/offers.ts` xidmətin baza həcmini və müddətini saxlayır. `public/styles.css` dizayn tokenlərini idarə edir. Sayt sistem şriftindən istifadə edir.
-- Formda ödəniş sistemi yoxdur: müraciət pulsuzdur; müştəri ilə əlaqədən sonra qiymət və ödəniş ayrıca razılaşdırılır.
-- Valyuta AZN-dir. USD qiymətləri avtomatik göstərilmir, çünki məzənnə və kommersiya qiymətləri ayrıca razılaşdırılmalıdır.
+```bash
+npm test
+npm run build
+```
 
-## 3. Google Sheets və email
+Hazır `dist/` mövcuddursa, sadə preview üçün:
 
-1. Google Sheets-də boş spreadsheet yarat. URL-də `/d/` və `/edit` arasındakı ID-ni kopyala. Sheet paylaşımını **Restricted** saxla.
-2. Extensions → Apps Script. `google-apps-script/Code.gs` məzmununu yerləşdir.
-3. Project Settings → Script Properties → Add script property:
+```bash
+node scripts/preview.mjs
+```
 
-| Property | Dəyər |
+### Konfiqurasiyanı dəyişmək
+
+| Fayl | İdarə edilən məlumat |
 |---|---|
-| SPREADSHEET_ID | 1-ci addımdakı ID |
-| SHARED_SECRET | təsadüfi ən az 32 simvol (aşağıdakı komanda) |
-| OWNER_EMAIL | öz email ünvanın |
-| TELEGRAM_BOT_TOKEN | istəyə görə, aşağıda |
-| TELEGRAM_CHAT_ID | istəyə görə, aşağıda |
+| `shared/catalog.ts` | Xidmət qiymətləri, 40/60 model, şərtlər versiyası |
+| `src/offers.ts` | Baza iş həcmi və müddət |
+| `src/i18n.ts` | Mətnlər və lokalizasiya |
+| `src/profile.ts` | Şəxsi məlumat və sosial linklər |
+| `src/projects.ts` | Portfolio və ekran görüntüləri |
+| `public/styles.css` | Dizayn tokenləri və responsive görünüş |
 
-```powershell
+Şərtlər dəyişdirildikdə `termsVersion` frontend və Apps Script validation ilə sinxron saxlanmalıdır. Ödəniş modelindəki dəyişikliklər bütün müvafiq mətn və hesablamalarda əks olunmalıdır.
+
+## ◇ Production deployment
+
+### 1. Google Apps Script
+
+1. Google Sheets-də private spreadsheet yarat.
+2. **Extensions → Apps Script** bölməsində `google-apps-script/Code.gs` faylını yerləşdir.
+3. Script Properties parametrlərini əlavə et.
+
+| Property | Təyinat |
+|---|---|
+| `SPREADSHEET_ID` | Sifariş cədvəlinin identifikatoru |
+| `SHARED_SECRET` | Minimum 32 simvolluq təsadüfi məxfi açar |
+| `OWNER_EMAIL` | Bildirişlərin qəbul edildiyi email |
+| `TELEGRAM_BOT_TOKEN` | İstəyə bağlı Telegram token |
+| `TELEGRAM_CHAT_ID` | İstəyə bağlı şəxsi chat ID |
+
+Məxfi açar yaratmaq:
+
+```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-4. `setup` funksiyasını seç və Run bas; Google icazələrini ver. Orders sheet və hər dəqiqə işləyən notification trigger yaranır. Öz hesabında icazə ekranını yoxla. `setup`-ı təkrar işə salmaq əvvəlki həmin trigger-i əvəz edir.
-5. Deploy → New deployment → Web app. Execute as **Me**, Who has access **Anyone**. Deploy və `/exec` ilə bitən URL-i kopyala. Bu endpoint açıqdır, ancaq yüksək entropiyalı shared secret olmadan sifariş qəbul etmir. Workspace administratoru public web app-i bloklayırsa şəxsi Gmail hesabından istifadə et.
-6. Kodu dəyişdikdə Deploy → Manage deployments → Edit → New version. Köhnə URL-i saxlamaq mümkündür.
+`setup` funksiyasını icra et, icazələri təsdiqlə və web app kimi yayımla: **Execute as Me**, **Who has access: Anyone**. Endpoint `/exec` ilə bitməlidir. Açıq endpoint yalnız shared secret vasitəsilə sifariş qəbul etməlidir. Kod yenilənirsə mövcud deployment üçün yeni version seç.
 
-## 4. Telegram (istəyə görə, email ilə paralel)
+### 2. Cloudflare Pages
 
-1. Telegram-da rəsmi `@BotFather` → `/newbot` → ad və username seç. Token-i yalnız Apps Script Script Properties-də `TELEGRAM_BOT_TOKEN` olaraq saxla.
-2. Botu aç, `/start` göndər. Apps Script-də `findTelegramChatId` funksiyasını işə sal. Execution log-dan öz şəxsi chat ID-ni götür və `TELEGRAM_CHAT_ID` property olaraq saxla. Bot tokenini URL-də brauzerə və GitHub-a yazma. Log bir neçə ID göstərirsə yalnız öz şəxsi chat ID-ni seç.
-3. `setup` funksiyasını yenidən işə sal. Yeni sifarişlər həm email, həm Telegram vasitəsilə bildiriləcək. Əvvəl DISABLED statuslu köhnə bildirişlər üçün uyğun statusu PENDING və attempts sütununu 0 edə bilərsən.
-
-## 5. Cloudflare Pages — pulsuz yayımlama
-
-1. GitHub-da private repository yarat, kodları push et. `.dev.vars`, real token, shared secret, sifariş məlumatları və `node_modules` push edilməməlidir.
-2. Cloudflare hesabı → Workers & Pages → Create application → Pages → Connect to Git → repo seç. Build command `npm run build`, Build output directory `dist`, root directory boş (repo root). Branch `main`. Node 20 və ya 22 seç (`NODE_VERSION` build environment variable). GitHub inteqrasiyasında Pages Functions repo root-dakı `functions/` qovluğundan build olunur. Sadəcə `dist` fayllarını dashboard drag-and-drop ilə yükləmək API-ni yayımlamır.
-3. Cloudflare verdiyi `project-name.pages.dev` ünvanını kopyala. Turnstile → Add widget → Managed → həmin hostname-i əlavə et. Public site key və private secret key al.
-4. Pages project → Settings → Variables and Secrets (Production) altında:
-
-| Ad | Tip | Dəyər |
+| Variable | Tip | Təyinat |
 |---|---|---|
-| TURNSTILE_SITE_KEY | Text | public site key |
-| TURNSTILE_SECRET_KEY | Secret | private key |
-| APPS_SCRIPT_URL | Text | Apps Script `/exec` URL |
-| APPS_SCRIPT_SECRET | Secret | 3-cü bölmədəki SHARED_SECRET ilə eyni |
-| ALLOWED_HOSTS | Text | `project-name.pages.dev` (https:// olmadan) |
+| `TURNSTILE_SITE_KEY` | Text | Public widget key |
+| `TURNSTILE_SECRET_KEY` | Secret | Server-side verification key |
+| `APPS_SCRIPT_URL` | Text | Apps Script `/exec` URL |
+| `APPS_SCRIPT_SECRET` | Secret | `SHARED_SECRET` ilə eyni |
+| `ALLOWED_HOSTS` | Text | İcazəli hostname, protokol olmadan |
 
-5. Production yayımlaması ayrıca təsdiqdən sonra edilir. Yayımlanmış saytda `https://project-name.pages.dev/api/config` endpoint-i `mode: live` göstərməlidir. Canlı sınaq müraciəti ayrıca icazə ilə edilir. Lokal axın və mock Turnstile testi üçün [UI/UX və test hesabatına](docs/UI-UX-REPORT.md) bax.
-6. Instagram bio linki: `https://project-name.pages.dev/?utm_source=instagram`. LinkedIn və digər platformalar üçün `utm_source` dəyiş.
+Turnstile widget üçün Managed rejimi və saytın faktiki hostname-i seçilir. Mövcud Direct Upload layihəsi üçün repo root-dan:
 
-Alternativ CLI: `npm run deploy` Wrangler-i npx ilə işlədir və Pages layihəsi ilə bağlı login istəyir. Git-integrated layihələr üçün Git deployment üstünlükdür. Cloudflare dashboard build-də internet bağlantısı lazımdır. Lokal demo heç vaxt real Apps Script-ə sorğu etmir.
+```bash
+npm test
+npm run build
+npx wrangler pages deploy dist --project-name eldaraslanov --branch main
+```
 
-## 6. İdarəetmə və təhlükəsizlik
+Git-integrated Pages layihələrində build command `npm run build`, output directory `dist`, production branch `main` olmalıdır. Direct Upload və Git integration eyni layihədə avtomatik əvəz edilmir; mövcud deployment üsulunu qoru. `functions/` repo root-da qalmalıdır. Təkcə `dist/` qovluğunun dashboard-a drag-and-drop edilməsi Pages Functions-ı yayımlamaq üçün kifayət deyil.
 
-Orders sheet CRM kimi işləyir. Status sütununda NEW / QUOTED / IN_PROGRESS / COMPLETED / CANCELLED istifadə et. Notification sütunları PENDING / SENT / FAILED / DISABLED. Trigger hər dəqiqə işə düşmək üçün konfiqurasiya edilir; Google vaxtı və kvotaları səbəbilə gecikə bilər. Hər kanala 10 cəhd; FAILED olarsa səbəbi yoxla, həmin kanalın attempts sütununu 0 və statusu PENDING et. Uğurlu API cavabı yalnız Sheets-də saxlanandan sonra qaytarılır. Şəbəkə kəsilərsə eyni formdakı retry eyni UUID-dən istifadə edir. Bildirişlər exactly-once deyil: provayder göndərdikdən sonra status yazılmadan qəza olarsa dublikat ola bilər. UUID ilə fərqləndir.
+Deployment sonrası `/api/config` endpoint-ində `mode: live` gözlənilir. Bu cavab tam end-to-end uğuru sübut etmir; real sifariş və bildiriş ayrıca yoxlanmalıdır.
 
-Turnstile server-side verification, hostname/action, same-origin, body limit, strict validation, formula injection qoruması, server-side secrets və idempotency mövcuddur. Google Apps Script qəbul və bildiriş funksiyaları kiçik həcm üçün uyğundur; böyük trafikdə D1/queue və daha güclü rate limit tələb oluna bilər. Hər dəfə notification worker bütün Orders sətirlərini oxuyur; böyük arxivi müntəzəm ayrıca qovluğa köçür. Google Sheets, Gmail və Telegram üçüncü tərəf xidmətləridir; real məxfilik siyasətini, saxlanma müddətini, hüquqi tələbləri və ləğv şərtlərini yayımdan əvvəl dəqiqləşdir. Kart və şifrə məlumatları toplama. Admin 2FA aktiv et, sheet-i publik etmə, şəxsi məlumatları log-a yazma. Lokal demo real məlumatla test olunmamalıdır.
+### 3. Bildirişlərin idarə edilməsi
 
-## 7. Rəsmi sənədlər
+Telegram üçün `@BotFather` ilə bot yarat, `/start` göndər, `findTelegramChatId` funksiyası ilə chat ID-ni müəyyən et və müvafiq Script Properties dəyərlərini saxla. `setup` funksiyasını yenidən icra et. Tokenləri paylaşma.
 
-- https://developers.cloudflare.com/pages/functions/bindings/
-- https://developers.cloudflare.com/pages/functions/pricing/
-- https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
-- https://developers.google.com/apps-script/guides/web
-- https://developers.google.com/apps-script/guides/services/quotas
-- https://core.telegram.org/bots/api
+Sifariş statusları:
 
-Pulsuz planlar kvotalıdır; tariflər dəyişə bilər. Google/Cloudflare/Telegram hesablarına giriş və secret-lər olmadan real production inteqrasiyasını sınaqdan keçirmək mümkün deyil.
+```mermaid
+flowchart LR
+    NEW --> QUOTED --> IN_PROGRESS --> COMPLETED
+    NEW --> CANCELLED
+    QUOTED --> CANCELLED
+    IN_PROGRESS --> CANCELLED
+```
 
-## 8. v2.0 dəyişiklikləri
+Bildiriş statusları `PENDING`, `SENT`, `FAILED`, `DISABLED` kimi ayrıca saxlanılır. Trigger Google kvotaları və icra vaxtından asılıdır. Uğursuz bildirişlər üçün səbəbi araşdırmadan kor-koranə retry etmə.
 
-- Neytral açıq tema (default), neytral tünd tema; seçim localStorage-də saxlanır. Tünd temada oxunaqlılıq üçün daha açıq mavi vurğu istifadə olunur.
-- Sifariş forması modal deyil, səhifənin daxilindədir. Üç mərhələ, əvvəlki payload və şərtlər qorunur.
-- Mobil menyu, xidmət filtrləri, xidmət daxilolmaları, real layihələrin problem/həll kartları, şəxsi profil, texnologiyalar, altı mərhələli iş prosesi.
-- Real şəkillər təqdim edilmədiyindən kartlar mətn əsaslıdır; şəkil əlavə etmə qaydası `public/images/README.md`-dədir.
-- `functions/`, `google-apps-script/`, `shared/catalog.ts`, `shared/order.ts` dəyişdirilməyib.
-- `npm test` ilə kompilyasiya, validation, dizayn rənglərinin kontrastı və kataloq/profil data testləri işə düşür. Real bildirişlər konfiqurasiyadan asılıdır.
-- Bu mühit Chromium-un localhost girişini blokladığı üçün brauzerdə end-to-end test tamamlanmayıb. Yayımdan əvvəl 320/390/768/1440px ölçülərdə, hər iki temada, bütün dillərdə və real sifarişlə sınaq apar.
+## ◇ Test və texniki sənədlər
+
+```bash
+npm test
+npm run build
+```
+
+- [UI/UX və test hesabatı](docs/UI-UX-REPORT.md)
+- [26 xidmət üzrə qiymət araşdırması](docs/PRICING-RESEARCH.md)
+- [README vizual resurslarının yenilənməsi](docs/readme/CAPTURE.md)
+- [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/)
+- [Turnstile server-side validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
+- [Apps Script web apps](https://developers.google.com/apps-script/guides/web)
+- [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas)
+- [Telegram Bot API](https://core.telegram.org/bots/api)
+
+Test və performans göstəriciləri yalnız faktiki ölçmə nəticələrinə əsaslanmalıdır. Pulsuz planlar kvotalıdır və dəyişə bilər. Məxfilik siyasəti və məlumat saxlama müddəti real istifadəyə uyğun müəyyən edilməlidir.
+
+---
+
+<div align="center">
+
+**Eldar Aslanov · Full Stack Developer**
+
+*Built with precision. Driven by freedom.*
+
+[Website](https://eldaraslanov.pages.dev/?utm_source=github) · [GitHub](https://github.com/EldarAslan-dev) · [Instagram](https://www.instagram.com/eldaraslanov.dev/)
+
+</div>
